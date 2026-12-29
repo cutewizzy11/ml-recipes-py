@@ -49,9 +49,29 @@ tests/
 
 - Linear regression with scikit-learn
 - Iris classification with scikit-learn
-- Linear regression from scratch (NumPy)
 
 See `examples/notebooks/` for Jupyter notebooks.
+
+### Linear regression from scratch (NumPy)
+
+[`LinearRegressionScratch`](src/ml_recipes/models/linear_regression_scratch.py)
+shows how the normal equation fits a line. Try learning `y = 2x + 1`
+from three points and predicting a fourth:
+
+```python
+import numpy as np
+
+from ml_recipes.models.linear_regression_scratch import LinearRegressionScratch
+
+X = np.array([[0.0], [1.0], [2.0]])  # one row per sample
+y = np.array([1.0, 3.0, 5.0])
+model = LinearRegressionScratch().fit(X, y)
+np.testing.assert_allclose(model.predict(np.array([[3.0]])), [7.0])
+```
+
+The model adds the intercept column for you. This recipe is for learning
+on small datasets; the matrix it builds grows quadratically with the
+number of features.
 
 ## Contributing
 
